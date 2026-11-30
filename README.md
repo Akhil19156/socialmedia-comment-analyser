@@ -31,7 +31,7 @@ This project demonstrates a complete ML workflow for comment sentiment analysis:
 - Experiment tracking and model registry using MLflow.
 - Reproducible pipeline orchestration using DVC.
 - A simple Flask API to serve predictions (`flask_app/app.py`).
-- A Chrome extension frontend to interact with the model (`flask_app/frontend`).
+- A Chrome extension frontend to interact with the model (`frontend/`).
 
 The codebase is intended to be reproducible and easy to extend for new experiments or model improvements.
 
@@ -47,12 +47,25 @@ The codebase is intended to be reproducible and easy to extend for new experimen
 
 1. Clone the repository (if not already):
 
-     git clone <this-repo-url>
+```bash
+git clone https://github.com/Akhil19156/socialmedia-comment-analyser.git
+cd socialmedia-comment-analyser
+```
 
-2. Create and activate a Python virtual environment (macOS / zsh):
+2. Create a Python 3.11+ virtual environment and install dependencies.
+
+   On Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+   On macOS/Linux:
 
 ```bash
-python3 -m venv .venv
+python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
@@ -69,27 +82,27 @@ dvc pull
 dvc repro
 ```
 
-5. Run the full project orchestration (if `main.py` is the entry point):
+5. Once the pipeline has generated `lgbm_model.pkl` and `tfidf_vectorizer.pkl`, start the Flask API:
 
 ```bash
-python main.py
+python flask_app/app.py
 ```
 
-Notes
-- If your environment doesn't have DVC or MLflow configured, steps that touch remote storage or the MLflow server may be skipped or run locally.
+The API loads these two model files from the repository root. `main.py` is currently a minimal placeholder and does not run the pipeline.
 
 ## Project structure
 
 Top-level files/folders you will use most:
 
-- `main.py` — Project entrypoint / orchestration script.
+- `main.py` — Minimal placeholder script.
 - `dvc.yaml`, `dvc.lock` — DVC pipeline definition and lockfile.
 - `params.yaml` — Tunable parameters for experiments/pipeline stages.
 - `requirements.txt` / `pyproject.toml` / `setup.py` — Dependencies and packaging metadata.
 - `src/` — Python package with data, model, and evaluation modules.
     - `src/data` — `data_ingestion.py`, `data_preprocessing.py`.
     - `src/model` — `model_building.py`, `model_evaluation.py`, `register_model.py`.
-- `flask_app/` — Small Flask app and frontend (Chrome extension files).
+- `flask_app/` — Flask API for serving predictions.
+- `frontend/` — Chrome extension files for the demo UI.
 - `notebook/` — Jupyter notebooks used for experiments and exploration.
 - `confusion_matrix_Test Data.png` — Example evaluation output.
 
@@ -136,11 +149,11 @@ The API exposes endpoints for sending comment text and receiving a sentiment pre
 
 ### 4) Load the Chrome extension (frontend)
 
-The frontend is a simple Chrome extension under `flask_app/frontend`:
+The frontend is a simple Chrome extension under `frontend/`:
 
 1. Open Chrome and go to `chrome://extensions`.
 2. Enable "Developer mode".
-3. Click "Load unpacked" and choose `flask_app/frontend`.
+3. Click "Load unpacked" and choose `frontend/`.
 4. The extension popup will call the Flask API to get sentiment predictions (ensure the Flask app is running).
 
 ## Experiments & notebooks
